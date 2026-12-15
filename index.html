@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sota Shimizu | Software + Biology</title>
+<meta name="description" content="Sota Shimizu, Northeastern computer science and biology student. Software engineering portfolio and project write-ups in software and biotech.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bungee&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFF3EA; --surface:#FFFFFF; --ink:#3A0A14; --muted:#6B3440;
+  --cab:#A8102B; --cab-dark:#6E0A1C; --gold:#F2C14E; --gold-ink:#3A0A14;
+  --reel:#FFF8E8; --reel-ink:#3A0A14; --line:#3A0A14; --link:#A8102B;
+  --sign:"Bungee", "Arial Black", Impact, sans-serif;
+  --read:"Atkinson Hyperlegible", "Segoe UI", system-ui, -apple-system, sans-serif;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#1C0A10; --surface:#2B1219; --ink:#FBEFE6; --muted:#E3C3C8;
+    --cab:#C21836; --cab-dark:#7A0C20; --gold:#F2C14E; --gold-ink:#2A0810;
+    --reel:#FFF8E8; --reel-ink:#3A0A14; --line:#F2C14E; --link:#FFB4BF;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#1C0A10; --surface:#2B1219; --ink:#FBEFE6; --muted:#E3C3C8;
+  --cab:#C21836; --cab-dark:#7A0C20; --gold:#F2C14E; --gold-ink:#2A0810;
+  --reel:#FFF8E8; --reel-ink:#3A0A14; --line:#F2C14E; --link:#FFB4BF;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 72px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--read);font-size:1.125rem;line-height:1.6}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--cab-dark)}
+a{color:var(--link);text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;box-shadow:0 0 0 6px var(--gold-ink)}
+.skip{position:absolute;left:-999px;top:0;background:var(--gold);color:var(--gold-ink);padding:.6rem 1rem;z-index:100;font-weight:700}
+.skip:focus{left:1rem;top:calc(env(safe-area-inset-top,0px) + .5rem)}
+
+/* header */
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--cab-dark);color:#FBEFE6;border-bottom:4px solid var(--gold)}
+.bar-in{max-width:1080px;margin:0 auto;padding:.8rem 1.25rem;display:flex;flex-wrap:wrap;gap:.75rem 1.5rem;align-items:center;justify-content:space-between}
+.logo{font-family:var(--sign);font-size:1.1rem;color:var(--gold);text-decoration:none}
+.bar nav ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.25rem 1.1rem}
+.bar nav a{color:#FBEFE6;text-decoration:none;font-weight:700;padding:.25rem 0;border-bottom:3px solid transparent}
+.bar nav a[aria-current="page"]{border-color:var(--gold)}
+.bar nav a:hover{border-color:#E3C3C8}
+
+main{max-width:1080px;margin:0 auto;padding:2.5rem 1.25rem 4rem}
+[data-view]{display:none}
+[data-view].on{display:block}
+h1,h2,h3{font-family:var(--sign);font-weight:400;line-height:1.2;letter-spacing:.01em}
+h2{font-size:clamp(1.5rem,3.6vw,2.2rem);margin:0 0 1.25rem}
+h3{font-size:1.1rem;margin:2.25rem 0 .6rem;color:var(--link)}
+.prose{max-width:66ch}
+.prose p{margin:0 0 1.1rem}
+.muted{color:var(--muted)}
+
+/* start */
+.hero{display:grid;gap:2.5rem;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center}
+.hero h1{font-size:clamp(2.4rem,7vw,4.4rem);margin:0 0 1rem;color:var(--cab)}
+:root[data-theme="dark"] .hero h1{color:var(--gold)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .hero h1{color:var(--gold)}}
+.tag{font-size:1.3rem;max-width:32ch;margin:0 0 1.5rem}
+.hint{margin:0;color:var(--muted)}
+
+/* machine */
+.machine{position:relative;background:var(--cab);border-radius:28px 28px 14px 14px;padding:1.1rem 1.1rem 1.4rem;
+  border:4px solid var(--cab-dark);box-shadow:0 10px 0 var(--cab-dark);margin-right:34px}
+.marquee{position:relative;background:var(--cab-dark);border-radius:16px;padding:.9rem 1rem;margin-bottom:1rem;text-align:center}
+.marquee p{margin:0;font-family:var(--sign);font-size:clamp(1rem,2.6vw,1.35rem);color:var(--gold)}
+.lights{position:absolute;inset:6px;border-radius:12px;pointer-events:none;
+  background:
+   radial-gradient(circle,var(--gold) 2.5px,transparent 3.5px) 0 0/18px 18px repeat-x,
+   radial-gradient(circle,var(--gold) 2.5px,transparent 3.5px) 9px 100%/18px 18px repeat-x;
+  opacity:.85}
+.machine.spinning .lights{animation:chase .35s steps(2) infinite}
+@keyframes chase{to{background-position:18px 0,27px 100%}}
+.window{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;background:var(--gold);padding:.5rem;border-radius:10px}
+.reel{--h:7rem;height:var(--h);overflow:hidden;background:var(--reel);border-radius:6px;position:relative;
+  box-shadow:inset 0 10px 12px -8px rgba(58,10,20,.55), inset 0 -10px 12px -8px rgba(58,10,20,.55)}
+.strip{will-change:transform}
+.sym{height:var(--h);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.3rem;padding:.4rem;text-align:center;color:var(--reel-ink)}
+.sym .ic{font-size:1.9rem;line-height:1}
+.sym .tx{font-weight:700;font-size:.98rem;line-height:1.2}
+.sym.stat .tx{font-family:var(--sign);font-weight:400;font-size:1.05rem}
+.payline{position:absolute;left:-6px;right:-6px;top:50%;height:0;border-top:2px dashed rgba(168,16,43,.0)}
+.controls{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-top:1.1rem;flex-wrap:wrap}
+.spin{font-family:var(--sign);font-size:1.2rem;color:var(--gold-ink);background:var(--gold);border:4px solid var(--cab-dark);
+  border-radius:999px;padding:.7rem 2rem;cursor:pointer;box-shadow:0 5px 0 var(--cab-dark)}
+.spin:active{transform:translateY(4px);box-shadow:0 1px 0 var(--cab-dark)}
+.spin[disabled]{opacity:.75;cursor:wait}
+.result{flex:1 1 12rem;min-height:3.2rem;color:#FBEFE6;font-size:1rem}
+.result a{color:var(--gold);font-weight:700}
+/* decorative lever */
+.lever{position:absolute;right:-34px;top:38%;width:30px;height:110px}
+.lever::before{content:"";position:absolute;left:6px;top:24px;width:10px;height:86px;background:linear-gradient(90deg,#9a9a9a,#e9e9e9,#8a8a8a);border-radius:6px;transform-origin:50% 100%;transition:transform .25s}
+.lever::after{content:"";position:absolute;left:-1px;top:2px;width:24px;height:24px;border-radius:50%;background:var(--cab);border:3px solid var(--cab-dark);transition:transform .25s;transform-origin:12px 98px}
+.machine.pulled .lever::before{transform:scaleY(-.6)}
+.machine.pulled .lever::after{transform:translateY(120px)}
+
+/* placeholder + note */
+.placeholder{min-height:16rem;display:grid;place-items:center;border:4px dashed var(--line);border-radius:28px;padding:2rem;text-align:center}
+.placeholder p{margin:0;font-family:var(--sign);font-size:clamp(1.3rem,3vw,1.8rem);color:var(--link)}
+.note{max-width:66ch;margin:1rem 0 0;padding:.9rem 1.1rem;border-left:6px solid var(--gold);background:var(--surface);border-radius:0 10px 10px 0}
+
+/* wheel */
+.wheelbox{display:flex;flex-direction:column;align-items:center;gap:1rem;text-align:center}
+.wtitle{margin:0;font-family:var(--sign);font-size:1.3rem;color:var(--link)}
+.wheelwrap{position:relative;width:min(100%,20rem);aspect-ratio:1;margin-top:.5rem}
+.wheel{position:absolute;inset:0;border-radius:50%;border:8px solid var(--cab-dark);
+  background:conic-gradient(#A8102B 0 90deg,#F2C14E 90deg 180deg,#A8102B 180deg 270deg,#F2C14E 270deg 360deg);
+  box-shadow:0 8px 0 var(--cab-dark);transition:transform 3.6s cubic-bezier(.15,.8,.2,1)}
+.wl{position:absolute;left:50%;top:50%;width:6.4rem;margin:-1.7rem 0 0 -3.2rem;color:#FFF8E8;font-weight:700;font-size:.9rem;line-height:1.15;
+  transform:rotate(var(--a)) translateY(-27%);transform-origin:50% 50%}
+.wl{transform:translate(calc(sin(var(--a)) * 5.2rem), calc(cos(var(--a)) * -5.2rem))}
+.wl.dk{color:#3A0A14}
+.wl b{display:block;font-size:1.6rem;margin-bottom:.15rem}
+.hub{position:absolute;left:50%;top:50%;width:2.4rem;height:2.4rem;margin:-1.2rem 0 0 -1.2rem;border-radius:50%;background:var(--gold);border:5px solid var(--cab-dark)}
+.pointer{position:absolute;left:50%;top:-16px;z-index:2;margin-left:-14px;width:0;height:0;
+  border-left:14px solid transparent;border-right:14px solid transparent;border-top:30px solid var(--ink)}
+.wresult{margin:0;min-height:3rem;max-width:22rem}
+.wresult a{font-weight:700}
+@media (max-width:420px){.wl{transform:translate(calc(sin(var(--a)) * 4.3rem), calc(cos(var(--a)) * -4.3rem));font-size:.8rem}}
+@media (prefers-reduced-motion: reduce){.wheel{transition:none}}
+
+/* paytable */
+.paytable{margin-top:3.5rem;border:4px solid var(--line);border-radius:14px;padding:1.5rem}
+.paytable h2{font-size:1.3rem;margin-bottom:1rem}
+.paytable dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:1.25rem;margin:0}
+.paytable dt{font-family:var(--sign);font-size:1.6rem;color:var(--link)}
+.paytable dd{margin:.2rem 0 0}
+
+/* profile */
+.profile{display:grid;gap:2.5rem;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:start}
+.stats{background:var(--surface);border:4px solid var(--line);border-radius:14px;padding:1.25rem 1.5rem}
+.stats dl{margin:0}
+.stats dt{font-family:var(--sign);font-size:.95rem;color:var(--link);margin-top:1.1rem}
+.stats dt:first-child{margin-top:0}
+.stats dd{margin:.2rem 0 0}
+
+/* project select */
+.grid{display:grid;gap:1.5rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));margin-top:2rem}
+.card{display:flex;flex-direction:column;background:var(--surface);border:4px solid var(--line);border-radius:14px;padding:1.25rem;color:var(--ink);text-decoration:none}
+.card:hover{border-color:var(--cab)}
+.card .ic{font-size:2rem;line-height:1}
+.card h3{color:var(--ink);margin:.8rem 0 .4rem}
+.card p{margin:0 0 .3rem;font-size:1rem}
+.card .go{margin-top:auto;padding-top:1rem;font-weight:700;color:var(--link)}
+
+/* project pages */
+.back{display:inline-block;margin-bottom:1.75rem;font-weight:700}
+.phead{display:flex;gap:1.1rem;align-items:center;margin-bottom:2rem}
+.phead .ic{font-size:2.6rem;background:var(--reel);border:4px solid var(--gold);border-radius:10px;width:4.5rem;height:4.5rem;display:grid;place-items:center;flex:none}
+.phead .n{margin:0 0 .3rem;font-weight:700;color:var(--link)}
+.phead h2{margin:0 0 .3rem}
+.phead p{margin:0;color:var(--muted)}
+.chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.5rem}
+.chips li{background:var(--gold);color:var(--gold-ink);border-radius:999px;padding:.2rem .8rem;font-size:.95rem;font-weight:700}
+.wins{margin:0;padding-left:1.2rem}
+.wins li{margin-bottom:.5rem}
+.pager{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;margin-top:3rem;padding-top:1.5rem;border-top:3px dashed var(--line)}
+
+/* contact */
+.links{list-style:none;padding:0;margin:1.5rem 0 0;display:grid;gap:1rem;max-width:34rem}
+.links a{display:block;background:var(--surface);border:4px solid var(--line);border-radius:14px;padding:1rem 1.25rem;font-weight:700;color:var(--ink);text-decoration:none;overflow-wrap:anywhere}
+.links a:hover{border-color:var(--cab)}
+.links small{display:block;font-weight:400;color:var(--muted)}
+footer{text-align:center;padding:2rem 1rem 3rem;color:var(--muted);font-size:.95rem}
+
+@media (max-width:760px){
+  .hero,.profile{grid-template-columns:1fr}
+  main{padding-top:1.75rem}
+  .reel{--h:6.2rem}
+  .sym .tx{font-size:.85rem}
+  .sym.stat .tx{font-size:.9rem}
+}
+@media (prefers-reduced-motion: reduce){
+  .machine.spinning .lights{animation:none}
+  .lever::before,.lever::after{transition:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+
+<header class="bar">
+  <div class="bar-in">
+    <a class="logo" href="#start">Sota Shimizu</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#start" data-nav="start">Start</a></li>
+        <li><a href="#profile" data-nav="profile">About me</a></li>
+        <li><a href="#projects" data-nav="projects">Projects</a></li>
+        <li><a href="#contact" data-nav="contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="content" tabindex="-1">
+
+<!-- START -->
+<section data-view="start" aria-labelledby="h-start">
+  <div class="hero">
+    <div>
+      <h1 id="h-start">Sota Shimizu</h1>
+      <p class="tag">Computer science and biology student at Northeastern, building software that helps people keep their minds and habits sharp.</p>
+      <p class="hint"><a href="#projects">See my projects</a> or <a href="#profile">read about me</a>.</p>
+    </div>
+
+    <div class="machine" id="machine">
+      <div class="marquee"><span class="lights" aria-hidden="true"></span><p>Project jackpot</p></div>
+      <div class="window" aria-hidden="true">
+        <div class="reel"><div class="strip" data-reel="0"></div></div>
+        <div class="reel"><div class="strip" data-reel="1"></div></div>
+        <div class="reel"><div class="strip" data-reel="2"></div></div>
+      </div>
+      <div class="controls">
+        <button class="spin" id="spin" type="button">Spin</button>
+        <p class="result" id="result" aria-live="polite">Pull the lever to land on a random project I worked on.</p>
+      </div>
+      <span class="lever" aria-hidden="true"></span>
+    </div>
+  </div>
+
+  <section class="paytable" aria-labelledby="h-pay">
+    <h2 id="h-pay">Highlights</h2>
+    <dl>
+      <div><dt>5,000+</dt><dd>monthly players on the brain-training platform I built for in Tokyo</dd></div>
+      <div><dt>+15%</dt><dd>day-1 and day-7 retention after launching a daily puzzle system</dd></div>
+      <div><dt>3h → 30m</dt><dd>daily warehouse workflow, after I automated bulk material entry</dd></div>
+      <div><dt>R² &gt; 0.8</dt><dd>across every economic forecasting model in Policy Playground</dd></div>
+    </dl>
+  </section>
+</section>
+
+<!-- ABOUT -->
+<section data-view="profile" aria-labelledby="h-profile">
+  <h2 id="h-profile">About me</h2>
+  <div class="profile">
+    <div class="prose">
+      <p>Hi, I’m Sota. I study computer science and biology at Northeastern, and I’m happiest working on software that has something to do with people’s health.</p>
+      <p>This past summer I got to do exactly that in Tokyo. At Theoria Technologies, I helped build a brain-training game for adults in their 50s to 70s. Before writing any code, I sat down with ten players and asked what kept them coming back. Those conversations, all in Japanese, shaped almost everything I built.</p>
+      <p>Before that, I spent a semester at NExT Consulting working on a warehouse system for a manufacturer, and I’ve built projects like BrainBank, a study tool that turns a class’s notes into practice exams.</p>
+      <p>Outside of class, I’m president of the Japanese Student Association, I play intramural soccer, and I’m part of Baking Club and NU Sews.</p>
+      <p>Right now I’m looking for co-op and entry-level software roles, especially in biotech or health. If that sounds like your team, I’d love to talk.</p>
+    </div>
+    <aside class="stats" aria-label="Quick facts">
+      <dl>
+        <dt>Studying</dt><dd>B.S. Computer Science and Biology, Northeastern University, 2028</dd>
+        <dt>Involved in</dt><dd>John Martinson Honors Program; Forge Software Development Team</dd>
+        <dt>Home bases</dt><dd>Boston and Tokyo</dd>
+        <dt>Languages</dt><dd>English and Japanese (native)</dd>
+        <dt>Main skills</dt><dd>Python, Java, TypeScript, Dart, SQL, R; React, Next.js, Flutter; FastAPI, Flask; PostgreSQL; AWS and Terraform</dd>
+      </dl>
+    </aside>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section data-view="projects" aria-labelledby="h-projects">
+  <h2 id="h-projects">Projects</h2>
+  <p class="prose muted">Four projects and roles, in the order I took them on. Each page covers the challenge, what I built, and what I’d carry into the next one.</p>
+  <p class="note">I’m working on blog posts that describe each of these projects in more depth. Check back soon.</p>
+  <div class="grid">
+    <a class="card" href="#policy-playground"><span class="ic" aria-hidden="true">📈</span><h3>Policy Playground</h3><p>Full-stack data app</p><p class="muted">Summer 2025</p><span class="go">Read about Policy Playground</span></a>
+    <a class="card" href="#brainbank"><span class="ic" aria-hidden="true">🧠</span><h3>BrainBank</h3><p>AI study tool, 9-person team</p><p class="muted">Spring 2026</p><span class="go">Read about BrainBank</span></a>
+    <a class="card" href="#next-consulting"><span class="ic" aria-hidden="true">🏭</span><h3>NExT Consulting</h3><p>Forward deployed engineer</p><p class="muted">Spring 2026, Boston</p><span class="go">Read about NExT Consulting</span></a>
+    <a class="card" href="#theoria"><span class="ic" aria-hidden="true">🧩</span><h3>Theoria Technologies</h3><p>Software engineer intern</p><p class="muted">Summer 2026, Tokyo</p><span class="go">Read about Theoria</span></a>
+  </div>
+</section>
+
+<!-- PROJECT 1 -->
+<article data-view="policy-playground" aria-labelledby="h-l1">
+  <a class="back" href="#projects">Back to all projects</a>
+  <header class="phead"><span class="ic" aria-hidden="true">📈</span><div>
+    <p class="n">Project 1</p><h2 id="h-l1">Policy Playground</h2><p>Full-stack web app | May to July 2025</p></div></header>
+  <div class="prose">
+    <h3>The challenge</h3>
+    <p>Economic data is public, but it isn’t easy to explore. I wanted economists and policymakers to be able to ask “what happened when a country changed its interest rates?” and get a clear, visual answer.</p>
+    <h3>What I built</h3>
+    <p>Policy Playground lets users explore how fiscal and monetary policy affected GDP, the S&amp;P 500 and exchange rates across six countries. I built the backend in Flask with a MySQL database, the interface in Streamlit, and packaged everything with Docker.</p>
+    <p>For predictions, I used linear regression to forecast GDP and exchange rates, plus cosine similarity to surface the most relevant past policies. I validated each model with a train-test split and residual analysis, and every model reached an R² above 0.8.</p>
+    <h3>Tools</h3>
+    <ul class="chips"><li>Python</li><li>Flask</li><li>MySQL</li><li>Streamlit</li><li>scikit-learn</li><li>Docker</li></ul>
+    <h3>What I took away</h3>
+    <!-- EDIT: replace with your own reflection -->
+    <p>A good R² isn’t the finish line. Checking residuals taught me to ask whether a model is right for the right reasons, a habit I now bring to any data I touch.</p>
+  </div>
+  <nav class="pager" aria-label="Project navigation"><a href="#projects">All projects</a><a href="#brainbank">Next: BrainBank</a></nav>
+</article>
+
+<!-- PROJECT 2 -->
+<article data-view="brainbank" aria-labelledby="h-l2">
+  <a class="back" href="#projects">Back to all projects</a>
+  <header class="phead"><span class="ic" aria-hidden="true">🧠</span><div>
+    <p class="n">Project 2</p><h2 id="h-l2">BrainBank</h2><p>Team project, 9 engineers | January to April 2026</p></div></header>
+  <div class="prose">
+    <h3>The challenge</h3>
+    <p>Everyone in a class takes notes, but those notes stay scattered. Our team asked what would happen if a whole class’s notes could work together to help each student study.</p>
+    <h3>What I built</h3>
+    <p>BrainBank is an AI-powered chatbot that searches embeddings of class-wide notes to generate study guides and practice exams. I led database architecture decisions for our nine-person agile team, designing a Supabase backend with row-level security, so students only see what they should, and real-time subscriptions for live updates.</p>
+    <p>I also planned the backend to connect with AWS services, so the app could handle many students uploading notes and running AI processing across courses at once. We’re aiming to launch it to Northeastern students.</p>
+    <h3>Tools</h3>
+    <ul class="chips"><li>React Native</li><li>Supabase</li><li>FastAPI</li><li>Gemini API</li><li>PostgreSQL</li></ul>
+    <h3>What I took away</h3>
+    <!-- EDIT: replace with your own reflection -->
+    <p>Leading database decisions on a big team meant explaining trade-offs, not just making them. Writing down why we chose a design saved us from relitigating it every sprint.</p>
+  </div>
+  <nav class="pager" aria-label="Project navigation"><a href="#policy-playground">Previous: Policy Playground</a><a href="#next-consulting">Next: NExT Consulting</a></nav>
+</article>
+
+<!-- PROJECT 3 -->
+<article data-view="next-consulting" aria-labelledby="h-l3">
+  <a class="back" href="#projects">Back to all projects</a>
+  <header class="phead"><span class="ic" aria-hidden="true">🏭</span><div>
+    <p class="n">Project 3</p><h2 id="h-l3">NExT Consulting</h2><p>Forward deployed engineer intern | Boston | January to May 2026</p></div></header>
+  <div class="prose">
+    <h3>The challenge</h3>
+    <p>A hardtech manufacturer’s warehouse system served 250+ people, but it couldn’t track products built from many layers of parts, and operators spent hours a day entering materials by hand.</p>
+    <h3>What I built</h3>
+    <p>I added bill of materials support, so the system can track multi-level assemblies and help plan production. That meant redesigning the PostgreSQL schema to handle part hierarchies and optimizing the queries with SQLAlchemy.</p>
+    <p>I also automated bulk material entry, cutting a daily three-hour task down to thirty minutes. Behind the scenes, I managed the AWS infrastructure with Terraform, so every deployment was version-controlled and repeatable.</p>
+    <h3>Tools</h3>
+    <ul class="chips"><li>Python</li><li>PostgreSQL</li><li>SQLAlchemy</li><li>AWS ECS, RDS, S3</li><li>Terraform</li></ul>
+    <h3>Key wins</h3>
+    <ul class="wins">
+      <li>Daily workflow reduced from 3 hours to 30 minutes</li>
+      <li>Multi-level assembly tracking for a 250+ user production system</li>
+      <li>Weekly client standups, sprint planning and code reviews in an agile team</li>
+    </ul>
+    <h3>What I took away</h3>
+    <!-- EDIT: replace with your own reflection -->
+    <p>Sitting close to the client showed me that the most valuable feature is often the one that gives someone their afternoon back.</p>
+  </div>
+  <nav class="pager" aria-label="Project navigation"><a href="#brainbank">Previous: BrainBank</a><a href="#theoria">Next: Theoria</a></nav>
+</article>
+
+<!-- PROJECT 4 -->
+<article data-view="theoria" aria-labelledby="h-l4">
+  <a class="back" href="#projects">Back to all projects</a>
+  <header class="phead"><span class="ic" aria-hidden="true">🧩</span><div>
+    <p class="n">Project 4</p><h2 id="h-l4">Theoria Technologies</h2><p>Software engineer intern | Tokyo | July to August 2026</p></div></header>
+  <div class="prose">
+    <h3>The challenge</h3>
+    <p>Theoria makes a brain-training game platform with 5,000+ monthly players, many of them older adults. The question was simple and hard: how do you get people to come back every day?</p>
+    <h3>What I built</h3>
+    <p>I started by listening. I researched the industry and interviewed ten Japanese adults aged 50 to 70, then turned what they told me into product requirements focused on retention.</p>
+    <p>From there I built a daily-puzzle system in Flutter and Next.js that rotates fresh content each day. It raised day-1 and day-7 retention by more than 15% and sign-up conversion by more than 10%. I also set up Google Tag Manager and GA4 tracking to show where users dropped off, and redesigned the sign-in flow to guide players toward Theoria’s Alzheimer’s-focused products.</p>
+    <p>My favorite moment: launching the platform in a Japanese convenience store pilot that reached 400+ customers a day.</p>
+    <h3>Tools</h3>
+    <ul class="chips"><li>Flutter</li><li>Dart</li><li>Next.js</li><li>TypeScript</li><li>GA4</li><li>Google Tag Manager</li></ul>
+    <h3>Key wins</h3>
+    <ul class="wins">
+      <li>15%+ increase in day-1 and day-7 retention</li>
+      <li>10%+ increase in sign-up conversion</li>
+      <li>Convenience store pilot reaching 400+ daily customers</li>
+    </ul>
+    <h3>What I took away</h3>
+    <!-- EDIT: replace with your own reflection -->
+    <p>This is where computer science and biology clicked together for me. Building for brain health meant thinking about real people’s routines and worries, not just features.</p>
+  </div>
+  <nav class="pager" aria-label="Project navigation"><a href="#next-consulting">Previous: NExT Consulting</a><a href="#contact">Get in touch</a></nav>
+</article>
+
+<!-- CONTACT -->
+<section data-view="contact" aria-labelledby="h-contact">
+  <h2 id="h-contact">Let’s talk</h2>
+  <div class="prose"><p>I’m open to co-op and entry-level roles in software engineering, especially in biotech and health. I’d love to hear from you.</p></div>
+  <ul class="links">
+    <li><a href="mailto:shimizu.s@northeastern.edu">Email me<small>shimizu.s@northeastern.edu</small></a></li>
+    <li><a href="https://linkedin.com/in/sota-shimizu" target="_blank" rel="noopener">LinkedIn<small>linkedin.com/in/sota-shimizu</small></a></li>
+    <li><a href="https://github.com/sotapoppin" target="_blank" rel="noopener">GitHub<small>github.com/sotapoppin</small></a></li>
+  </ul>
+</section>
+
+</main>
+
+<script>
+(function(){
+  /* ---------- routing ---------- */
+  var views = Array.prototype.slice.call(document.querySelectorAll('[data-view]'));
+  var names = views.map(function(v){return v.getAttribute('data-view');});
+  var navFor = {start:'start',profile:'profile',projects:'projects',contact:'contact',
+    'policy-playground':'projects',brainbank:'projects','next-consulting':'projects',theoria:'projects'};
+  var first = true;
+  function show(){
+    var h = (location.hash || '').replace('#','');
+    if (names.indexOf(h) === -1) h = 'start';
+    views.forEach(function(v){ v.classList.toggle('on', v.getAttribute('data-view') === h); });
+    document.querySelectorAll('[data-nav]').forEach(function(a){
+      if (a.getAttribute('data-nav') === navFor[h]) a.setAttribute('aria-current','page');
+      else a.removeAttribute('aria-current');
+    });
+    var heading = document.querySelector('[data-view="'+h+'"] h1, [data-view="'+h+'"] h2');
+    document.title = (h === 'start' ? 'Sota Shimizu' : heading.textContent + ' | Sota Shimizu');
+    window.scrollTo(0,0);
+    if (!first && heading){ heading.setAttribute('tabindex','-1'); heading.focus({preventScroll:true}); }
+    first = false;
+  }
+  document.querySelector('.skip').addEventListener('click', function(e){
+    e.preventDefault(); document.getElementById('content').focus();
+  });
+  window.addEventListener('hashchange', show);
+
+  /* slot machine */
+  var P = [
+    {id:'policy-playground', ic:'📈', name:'Policy Playground', role:'Data app', rIc:'💻', stat:'R² > 0.8', sIc:'📊'},
+    {id:'brainbank', ic:'🧠', name:'BrainBank', role:'AI study tool', rIc:'🤖', stat:'9-person team', sIc:'👥'},
+    {id:'next-consulting', ic:'🏭', name:'NExT Consulting', role:'Deployed engineer', rIc:'🛠️', stat:'3h → 30m', sIc:'⏱️'},
+    {id:'theoria', ic:'🧩', name:'Theoria', role:'Engineer, Tokyo', rIc:'🗼', stat:'+15% retention', sIc:'📈'}
+  ];
+  var CYCLES = 8, N = P.length;
+  var strips = Array.prototype.slice.call(document.querySelectorAll('.strip'));
+  strips.forEach(function(st, r){
+    var html = '';
+    for (var c = 0; c < CYCLES; c++) P.forEach(function(p){
+      var ic = r === 0 ? p.ic : r === 1 ? p.rIc : p.sIc;
+      var tx = r === 0 ? p.name : r === 1 ? p.role : p.stat;
+      html += '<div class="sym' + (r === 2 ? ' stat' : '') + '"><span class="ic">' + ic + '</span><span class="tx">' + tx + '</span></div>';
+    });
+    st.innerHTML = html;
+  });
+  var cur = 3;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  function H(){ var el = strips[0].firstElementChild; return el ? el.getBoundingClientRect().height : 0; }
+  function place(){
+    var h = H();
+    strips.forEach(function(st){ st.style.transition = 'none'; st.style.transform = 'translateY(' + (-cur * h) + 'px)'; });
+  }
+  window.addEventListener('resize', place);
+  window.addEventListener('hashchange', place);
+  var btn = document.getElementById('spin'), out = document.getElementById('result'), m = document.getElementById('machine');
+  function done(t){
+    cur = t; place();
+    m.classList.remove('spinning');
+    btn.disabled = false;
+    var p = P[t];
+    out.innerHTML = 'Jackpot: ' + p.name + '. <a href="#' + p.id + '">Read about it</a>';
+  }
+  btn.addEventListener('click', function(){
+    var t; do { t = Math.floor(Math.random() * N); } while (t === cur);
+    btn.disabled = true;
+    out.textContent = 'Spinning…';
+    m.classList.add('pulled');
+    setTimeout(function(){ m.classList.remove('pulled'); }, 300);
+    if (reduce.matches){ done(t); return; }
+    m.classList.add('spinning');
+    place();
+    void strips[0].offsetHeight;
+    var h = H(), target = (CYCLES - 2) * N + t;
+    strips.forEach(function(st, r){
+      st.style.transition = 'transform ' + (1.3 + r * 0.45) + 's cubic-bezier(.12,.75,.22,1)';
+      st.style.transform = 'translateY(' + (-target * h) + 'px)';
+    });
+    strips[2].addEventListener('transitionend', function f(){
+      strips[2].removeEventListener('transitionend', f);
+      done(t);
+    });
+  });
+
+  show();
+  place();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
+})();
+</script>
+</body>
+</html>
