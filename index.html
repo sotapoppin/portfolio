@@ -248,7 +248,7 @@ footer{text-align:center;padding:2rem 1rem 3rem;color:var(--muted);font-size:.95
   <div class="profile">
     <div class="prose">
       <p>Hi, I’m Sota. I study computer science and biology at Northeastern, and I’m happiest working on software that has something to do with people’s health.</p>
-      <p>This past summer I got to do exactly that in Tokyo. At Theoria Technologies, I helped build a brain-training game for adults in their 50s to 70s. Before writing any code, I sat down with ten players and asked what kept them coming back. Those conversations, all in Japanese, shaped almost everything I built.</p>
+      <p>This past summer I got to do exactly that in Tokyo. At Theoria Technologies, I helped build a brain-training game for adults in their 50s to 70s. Before writing any code, I sat down with ten players and asked what kept them coming back. Those conversations shaped almost everything I built.</p>
       <p>Before that, I spent a semester at NExT Consulting working on a warehouse system for a manufacturer, and I’ve built projects like BrainBank, a study tool that turns a class’s notes into practice exams.</p>
       <p>Outside of class, I’m president of the Japanese Student Association, I play intramural soccer, and I’m part of Baking Club and NU Sews.</p>
       <p>Right now I’m looking for co-op and entry-level software roles, especially in biotech or health. If that sounds like your team, I’d love to talk.</p>
@@ -268,7 +268,10 @@ footer{text-align:center;padding:2rem 1rem 3rem;color:var(--muted);font-size:.95
 <!-- PROJECTS -->
 <section data-view="projects" aria-labelledby="h-projects">
   <h2 id="h-projects">Projects</h2>
-  <p class="prose muted">Four projects and roles, in the order I took them on. Each page covers the challenge, what I built, and what I’d carry into the next one.</p>
+  <div class="prose">
+    <p>Every project here started with a real problem someone had.</p>
+    <p>The more I build, the more I’ve learned to start with the problem, not the technology. I try to understand who I’m building for first, then choose the tools that fix the problem best. Each page below covers the challenge, what I built, and what I learned.</p>
+  </div>
   <p class="note">I’m working on blog posts that describe each of these projects in more depth. Check back soon.</p>
   <div class="grid">
     <a class="card" href="#policy-playground"><span class="ic" aria-hidden="true">📈</span><h3>Policy Playground</h3><p>Full-stack data app</p><p class="muted">Summer 2025</p><span class="go">Read about Policy Playground</span></a>
@@ -291,7 +294,7 @@ footer{text-align:center;padding:2rem 1rem 3rem;color:var(--muted);font-size:.95
     <p>For predictions, I used linear regression to forecast GDP and exchange rates, plus cosine similarity to surface the most relevant past policies. I validated each model with a train-test split and residual analysis, and every model reached an R² above 0.8.</p>
     <h3>Tools</h3>
     <ul class="chips"><li>Python</li><li>Flask</li><li>MySQL</li><li>Streamlit</li><li>scikit-learn</li><li>Docker</li></ul>
-    <h3>What I took away</h3>
+    <h3>What I learned</h3>
     <!-- EDIT: replace with your own reflection -->
     <p>A good R² isn’t the finish line. Checking residuals taught me to ask whether a model is right for the right reasons, a habit I now bring to any data I touch.</p>
   </div>
@@ -311,7 +314,7 @@ footer{text-align:center;padding:2rem 1rem 3rem;color:var(--muted);font-size:.95
     <p>I also planned the backend to connect with AWS services, so the app could handle many students uploading notes and running AI processing across courses at once. We’re aiming to launch it to Northeastern students.</p>
     <h3>Tools</h3>
     <ul class="chips"><li>React Native</li><li>Supabase</li><li>FastAPI</li><li>Gemini API</li><li>PostgreSQL</li></ul>
-    <h3>What I took away</h3>
+    <h3>What I learned</h3>
     <!-- EDIT: replace with your own reflection -->
     <p>Leading database decisions on a big team meant explaining trade-offs, not just making them. Writing down why we chose a design saved us from relitigating it every sprint.</p>
   </div>
@@ -337,7 +340,7 @@ footer{text-align:center;padding:2rem 1rem 3rem;color:var(--muted);font-size:.95
       <li>Multi-level assembly tracking for a 250+ user production system</li>
       <li>Weekly client standups, sprint planning and code reviews in an agile team</li>
     </ul>
-    <h3>What I took away</h3>
+    <h3>What I learned</h3>
     <!-- EDIT: replace with your own reflection -->
     <p>Sitting close to the client showed me that the most valuable feature is often the one that gives someone their afternoon back.</p>
   </div>
@@ -364,7 +367,7 @@ footer{text-align:center;padding:2rem 1rem 3rem;color:var(--muted);font-size:.95
       <li>10%+ increase in sign-up conversion</li>
       <li>Convenience store pilot reaching 400+ daily customers</li>
     </ul>
-    <h3>What I took away</h3>
+    <h3>What I learned</h3>
     <!-- EDIT: replace with your own reflection -->
     <p>This is where computer science and biology clicked together for me. Building for brain health meant thinking about real people’s routines and worries, not just features.</p>
   </div>
